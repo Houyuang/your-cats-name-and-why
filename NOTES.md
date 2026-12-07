@@ -52,3 +52,5 @@
 - sha256 of run-1 output: `c6c3eea95a8ac98288860efda54f796f35b128bb6ced1cc8ecc6ef09693fe612`
 - sha256 of run-2 output: `c6c3eea95a8ac98288860efda54f796f35b128bb6ced1cc8ecc6ef09693fe612`
 - All three hashes match; both runs reproduce the entry byte for byte.
+
+Gate fix (2026-12-07, parent session): main.ts now also writes entry.txt to $MAKEFUN_OUTPUT_DIR/entry.txt (fallback /output). Reason: the pool's sealed gate reads /output/entry.txt (1-280 chars); a stdout-only program is never judged (Valid 0). Verified server-style x2: exit 0, stdout byte-identical, output file byte-identical.

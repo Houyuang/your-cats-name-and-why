@@ -1,6 +1,7 @@
-// Prints the one-line cat-name entry in entry.txt, byte for byte.
+// Writes the one-line cat-name entry in entry.txt to the grader's output
+// file and prints it to stdout, byte for byte.
 // Node 22, standard library only. No network, no dependencies.
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,6 +18,20 @@ try {
 
 if (data.length === 0) {
   console.error("error: entry.txt is empty");
+  process.exit(1);
+}
+
+// GATE (pool rules, sealed scorer): the program must write the entry to
+// $MAKEFUN_OUTPUT_DIR/entry.txt (fallback /output/entry.txt). A program
+// that only prints to stdout is never judged: the gate gives Valid 0,
+// the entry ranks below every judged entry and takes no prize. So write
+// the exact bytes to the output file as well as to stdout.
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+try {
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, "entry.txt"), data);
+} catch (err) {
+  console.error(`error: cannot write entry to ${outDir}: ${(err as Error).message}`);
   process.exit(1);
 }
 
